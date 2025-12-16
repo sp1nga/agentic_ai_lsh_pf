@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  faiss-server:
+    build: .
+    container_name: faiss-server
+    network_mode: host
+    environment:
+      - MINIO_ENDPOINT=localhost:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=rag-storage
+      - COUCHBASE_HOST=localhost
+      - COUCHBASE_USER=Administrator
+      - COUCHBASE_PASSWORD=corners1234
+      - COUCHBASE_BUCKET=app_db
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G

@@ -1,0 +1,13 @@
+streamlit
+openai
+sentence-transformers
+torch
+psycopg2-binary
+sqlalchemy
+couchbase
+pandas
+python-dotenv
+langchain
+langgraph
+langchain-openai
+langchain-community
